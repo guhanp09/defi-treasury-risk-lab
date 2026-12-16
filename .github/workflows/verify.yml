@@ -19,6 +19,9 @@ jobs:
           python run.py --out "$RUNNER_TEMP/replay"
           cmp docs/snapshot.json "$RUNNER_TEMP/replay/snapshot.json"
           cmp docs/snapshot.js "$RUNNER_TEMP/replay/snapshot.js"
+          python execution_replay.py --out "$RUNNER_TEMP/replay"
+          cmp docs/execution-evidence.json "$RUNNER_TEMP/replay/execution-evidence.json"
+          cmp docs/execution-evidence.js "$RUNNER_TEMP/replay/execution-evidence.js"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

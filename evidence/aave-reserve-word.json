@@ -1,0 +1,65 @@
+{
+  "network": "Ethereum mainnet",
+  "height": 26645267,
+  "block_hash": "0xaa103851d50d0e27c580362738f424b1c7c962fd702333ce9e7bae858edda154",
+  "source": "https://ethereum-rpc.publicnode.com",
+  "pool": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+  "oracle": "0x54586be62e3c3580375ae3723c145253060ca0c2",
+  "oracle_unit": 100000000,
+  "assets": {
+    "USDC": {
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "configuration_word": "0x100000000000000000000007d012a05f2000a3e9ab8003e8850628d21e780000",
+      "decoded": {
+        "ltv_bps": 0,
+        "threshold_bps": 7800,
+        "bonus_bps": 10450,
+        "decimals": 6,
+        "active": true,
+        "frozen": false,
+        "borrowing": true,
+        "paused": false,
+        "protocol_fee_bps": 2000
+      },
+      "normalized_income_ray": "1197462095249442800059566211",
+      "normalized_debt_ray": "1264129438353067904837956144",
+      "oracle_price": "99981187"
+    },
+    "WETH": {
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "configuration_word": "0x100000000000000000000107d00002625a00001dc13005dc8512290420d01fa4",
+      "decoded": {
+        "ltv_bps": 8100,
+        "threshold_bps": 8400,
+        "bonus_bps": 10500,
+        "decimals": 18,
+        "active": true,
+        "frozen": false,
+        "borrowing": true,
+        "paused": false,
+        "protocol_fee_bps": 2000
+      },
+      "normalized_income_ray": "1074702105383517211996554124",
+      "normalized_debt_ray": "1112605511452164947975963744",
+      "oracle_price": "135376263857"
+    },
+    "WBTC": {
+      "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "configuration_word": "0x100000000000000000000007d0000009c400000003e81d4c8508290421341fa4",
+      "decoded": {
+        "ltv_bps": 8100,
+        "threshold_bps": 8500,
+        "bonus_bps": 10500,
+        "decimals": 8,
+        "active": true,
+        "frozen": false,
+        "borrowing": true,
+        "paused": false,
+        "protocol_fee_bps": 2000
+      },
+      "normalized_income_ray": "1003446226999907117068445422",
+      "normalized_debt_ray": "1028074429734018726297270897",
+      "oracle_price": "4383253919715"
+    }
+  }
+}

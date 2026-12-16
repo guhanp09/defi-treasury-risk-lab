@@ -1,0 +1,102 @@
+{
+  "network": "Ethereum mainnet",
+  "height": 26645267,
+  "block_hash": "0xaa103851d50d0e27c580362738f424b1c7c962fd702333ce9e7bae858edda154",
+  "pair": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+  "router": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+  "tokens": [
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+  ],
+  "source": "https://ethereum-rpc.publicnode.com",
+  "reserve0_usdc_units": "7535608484965",
+  "reserve1_weth_units": "5582276686504353271468",
+  "pair_last_update_u32": 1797452483,
+  "vectors": [
+    {
+      "in_asset": "USDC",
+      "in_units": "1000000",
+      "reserve_in": "7535608484965",
+      "reserve_out": "5582276686504353271468",
+      "router_out_units": "738563996683326"
+    },
+    {
+      "in_asset": "USDC",
+      "in_units": "10000000",
+      "reserve_in": "7535608484965",
+      "reserve_out": "5582276686504353271468",
+      "router_out_units": "7385631172419397"
+    },
+    {
+      "in_asset": "USDC",
+      "in_units": "100000000",
+      "reserve_in": "7535608484965",
+      "reserve_out": "5582276686504353271468",
+      "router_out_units": "73855432294326423"
+    },
+    {
+      "in_asset": "USDC",
+      "in_units": "1000000000",
+      "reserve_in": "7535608484965",
+      "reserve_out": "5582276686504353271468",
+      "router_out_units": "738466391473944391"
+    },
+    {
+      "in_asset": "USDC",
+      "in_units": "10000000000",
+      "reserve_in": "7535608484965",
+      "reserve_out": "5582276686504353271468",
+      "router_out_units": "7375882270039970036"
+    },
+    {
+      "in_asset": "USDC",
+      "in_units": "100000000000",
+      "reserve_in": "7535608484965",
+      "reserve_out": "5582276686504353271468",
+      "router_out_units": "72892010419803652704"
+    },
+    {
+      "in_asset": "WETH",
+      "in_units": "1000000000000000",
+      "reserve_in": "5582276686504353271468",
+      "reserve_out": "7535608484965",
+      "router_out_units": "1345866"
+    },
+    {
+      "in_asset": "WETH",
+      "in_units": "10000000000000000",
+      "reserve_in": "5582276686504353271468",
+      "reserve_out": "7535608484965",
+      "router_out_units": "13458645"
+    },
+    {
+      "in_asset": "WETH",
+      "in_units": "100000000000000000",
+      "reserve_in": "5582276686504353271468",
+      "reserve_out": "7535608484965",
+      "router_out_units": "134584290"
+    },
+    {
+      "in_asset": "WETH",
+      "in_units": "1000000000000000000",
+      "reserve_in": "5582276686504353271468",
+      "reserve_out": "7535608484965",
+      "router_out_units": "1345626612"
+    },
+    {
+      "in_asset": "WETH",
+      "in_units": "10000000000000000000",
+      "reserve_in": "5582276686504353271468",
+      "reserve_out": "7535608484965",
+      "router_out_units": "13434674971"
+    },
+    {
+      "in_asset": "WETH",
+      "in_units": "100000000000000000000",
+      "reserve_in": "5582276686504353271468",
+      "reserve_out": "7535608484965",
+      "router_out_units": "132225140545"
+    }
+  ],
+  "scope": "Historical eth_call parity for the swap kernel using EIP-1898. No transactions submitted."
+}

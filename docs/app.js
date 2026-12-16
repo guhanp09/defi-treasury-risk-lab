@@ -215,4 +215,4 @@ window.addEventListener("resize", () => {
 });
 scenario(active);
 const initialView = selection.get("view");
-if (["history", "frontier"].includes(initialView)) tab(initialView);
+if (["history", "frontier", "execution"].includes(initialView)) tab(initialView);

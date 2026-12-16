@@ -30,6 +30,18 @@ async function check() {
     await page.goto(new URL("?view=history", demo).href);
     assert.ok(await page.locator("#history").isVisible());
     assert.equal(await page.locator("#history-rows tr").count(), 14);
+    await page.goto(new URL("?view=execution&case=thin", demo).href);
+    assert.equal(await page.locator("#execution-eligible").innerText(), "85");
+    assert.equal(await page.locator("#execution-fills").innerText(), "2");
+    assert.match(await page.locator("#execution-lot").innerText(), /Close-factor rule[\s\S]*Venue proceeds/);
+    await page.locator("#execution-case").selectOption("deep");
+    assert.equal(await page.locator("#execution-fills").innerText(), "17");
+    await page.locator("#execution-case").selectOption("grace");
+    assert.equal(await page.locator("#execution-fills").innerText(), "0");
+    assert.match(await page.locator("#execution-detail").innerText(), /grace period blocked/);
+    assert.match(await page.locator("#execution-witness").innerText(), /12 local swap quotes matched/);
+    assert.equal(await page.locator("#execution-grid td").count(), 18);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
     assert.deepEqual(errors, []);
     console.log("Treasury workspace interaction and phone-width checks passed.");
   } finally {
