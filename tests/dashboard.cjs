@@ -9,7 +9,8 @@ async function check() {
     const page = await browser.newPage({ viewport: { width: 1370, height: 960 } });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto(process.env.DEMO_URL || pathToFileURL(resolve("docs/index.html")).href);
+    const demo = process.env.DEMO_URL || pathToFileURL(resolve("docs/index.html")).href;
+    await page.goto(demo);
     assert.equal(await page.locator("#m-eligible").textContent(), "85");
     assert.match(await page.locator("#quote-rows").innerText(), /USDC · \$0\.99/);
     await page.locator("#position-rows button").first().click();
@@ -24,6 +25,11 @@ async function check() {
     assert.match(await page.locator("#frontier-breach").textContent(), /18%/);
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+    await page.goto(new URL("?scenario=oracle", demo).href);
+    assert.equal(await page.locator("#m-unpriced").textContent(), "237");
+    await page.goto(new URL("?view=history", demo).href);
+    assert.ok(await page.locator("#history").isVisible());
+    assert.equal(await page.locator("#history-rows tr").count(), 14);
     assert.deepEqual(errors, []);
     console.log("Treasury workspace interaction and phone-width checks passed.");
   } finally {

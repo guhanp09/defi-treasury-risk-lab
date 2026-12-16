@@ -2,13 +2,13 @@
 
 **See where a lending portfolio breaks before treating an aggregate as safe.** This interactive risk workspace prices a synthetic book, reproduces observed crypto market moves, and separates liquidation eligibility, liquidity limits and unreliable marks.
 
-[Open the interactive risk workspace](https://guhanp09.github.io/defi-treasury-risk-lab/) · [Model and assumptions](DESIGN.md) · [Source and tests](#technical-evidence)
+[Open the interactive risk workspace](https://guhanp09.github.io/defi-treasury-risk-lab/) · [Model and assumptions](DESIGN.md) · [Source and tests](#technical-evidence) · [Verification runs](https://github.com/guhanp09/defi-treasury-risk-lab/actions/workflows/verify.yml)
 
 | Start here | What to inspect |
 |---|---|
-| [Correlated selloff](https://guhanp09.github.io/defi-treasury-risk-lab/) | Of **240 synthetic positions**, **85** cross the health-factor threshold. They carry **46.29% of priced debt** in that scenario. Select a position to see the weighted collateral and debt. |
-| [Oracle quality incident](https://guhanp09.github.io/defi-treasury-risk-lab/) | An expired USDC mark and divergent WBTC reference leave **237 positions unpriced**. The interface flags incomplete coverage rather than treating them as healthy. |
-| [Historical inputs](evidence/market-multipliers.json) | **56 observed daily closes** from two public Coinbase Exchange windows yield **28 day-by-day repricings** of the same fixed book. The 31-step frontier is a different, synthetic price path. |
+| [Correlated selloff](https://guhanp09.github.io/defi-treasury-risk-lab/?scenario=drawdown) | Of **240 synthetic positions**, **85** cross the health-factor threshold. They carry **46.29% of priced debt** in that scenario. Select a position to see the weighted collateral and debt. |
+| [Oracle quality incident](https://guhanp09.github.io/defi-treasury-risk-lab/?scenario=oracle) | An expired USDC mark and divergent WBTC reference leave **237 positions unpriced**. The interface flags incomplete coverage. |
+| [Market replay](https://guhanp09.github.io/defi-treasury-risk-lab/?view=history) | **56 observed daily closes** from two public Coinbase Exchange windows yield **28 day-by-day repricings** of the same fixed book. Inspect the [pinned inputs](evidence/market-multipliers.json) or try the [31-step synthetic stress frontier](https://guhanp09.github.io/defi-treasury-risk-lab/?view=frontier). |
 
 [![Risk workspace showing eligible debt under a scenario, cohort exposure and price-quality evidence](docs/preview.png)](https://guhanp09.github.io/defi-treasury-risk-lab/)
 

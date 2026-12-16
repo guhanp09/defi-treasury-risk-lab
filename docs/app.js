@@ -2,12 +2,14 @@
 
 const data = RISK_SNAPSHOT;
 const get = id => document.getElementById(id);
+const selection = new URLSearchParams(location.search);
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const quotePrice = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 6 });
 const compact = new Intl.NumberFormat("en-US", {
   style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 2
 });
-let active = data.scenarios.find(item => item.id === "drawdown");
+let active = data.scenarios.find(item => item.id === selection.get("scenario"))
+  ?? data.scenarios.find(item => item.id === "drawdown");
 
 function element(tag, text = "", cls = "") {
   const node = document.createElement(tag);
@@ -212,3 +214,5 @@ window.addEventListener("resize", () => {
   if (!get("frontier").hidden) renderFrontier();
 });
 scenario(active);
+const initialView = selection.get("view");
+if (["history", "frontier"].includes(initialView)) tab(initialView);
