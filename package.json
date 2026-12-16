@@ -1,0 +1,6 @@
+{
+  "name": "defi-treasury-risk-lab",
+  "private": true,
+  "scripts": {"test:browser": "node tests/dashboard.cjs"},
+  "devDependencies": {"playwright": "1.62.1"}
+}

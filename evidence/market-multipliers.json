@@ -1,0 +1,271 @@
+{
+  "method": "Daily close divided by the first daily close in each UTC window",
+  "windows": [
+    {
+      "name": "November 2022 window",
+      "start": "2022-11-01",
+      "excluded_end": "2022-11-15",
+      "markets": {
+        "WETH": {
+          "pair": "ETH-USD",
+          "source": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-11-01T00%3A00%3A00Z&end=2022-11-15T00%3A00%3A00Z&granularity=86400",
+          "selected_close_hash": "333e55557a4b2f2d8cc181a953d7617dbd608fdb681e37b8d261f7e05b08e6db",
+          "normalised_closes": [
+            {
+              "date": "2022-11-01",
+              "multiplier": "1.000000000"
+            },
+            {
+              "date": "2022-11-02",
+              "multiplier": "0.961856245"
+            },
+            {
+              "date": "2022-11-03",
+              "multiplier": "0.969947536"
+            },
+            {
+              "date": "2022-11-04",
+              "multiplier": "1.042053173"
+            },
+            {
+              "date": "2022-11-05",
+              "multiplier": "1.030895174"
+            },
+            {
+              "date": "2022-11-06",
+              "multiplier": "0.993727190"
+            },
+            {
+              "date": "2022-11-07",
+              "multiplier": "0.993727190"
+            },
+            {
+              "date": "2022-11-08",
+              "multiplier": "0.845403741"
+            },
+            {
+              "date": "2022-11-09",
+              "multiplier": "0.696915552"
+            },
+            {
+              "date": "2022-11-10",
+              "multiplier": "0.820762368"
+            },
+            {
+              "date": "2022-11-11",
+              "multiplier": "0.814381843"
+            },
+            {
+              "date": "2022-11-12",
+              "multiplier": "0.795278285"
+            },
+            {
+              "date": "2022-11-13",
+              "multiplier": "0.772651815"
+            },
+            {
+              "date": "2022-11-14",
+              "multiplier": "0.786673763"
+            }
+          ]
+        },
+        "WBTC": {
+          "pair": "BTC-USD",
+          "source": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-11-01T00%3A00%3A00Z&end=2022-11-15T00%3A00%3A00Z&granularity=86400",
+          "selected_close_hash": "cd47a45593a5802c417d44f1a06e4b972fe4dfeb9a54bd10463c8017067c11ad",
+          "normalised_closes": [
+            {
+              "date": "2022-11-01",
+              "multiplier": "1.000000000"
+            },
+            {
+              "date": "2022-11-02",
+              "multiplier": "0.983972855"
+            },
+            {
+              "date": "2022-11-03",
+              "multiplier": "0.986681888"
+            },
+            {
+              "date": "2022-11-04",
+              "multiplier": "1.032450293"
+            },
+            {
+              "date": "2022-11-05",
+              "multiplier": "1.040079826"
+            },
+            {
+              "date": "2022-11-06",
+              "multiplier": "1.020974012"
+            },
+            {
+              "date": "2022-11-07",
+              "multiplier": "1.005559671"
+            },
+            {
+              "date": "2022-11-08",
+              "multiplier": "0.905790290"
+            },
+            {
+              "date": "2022-11-09",
+              "multiplier": "0.775988629"
+            },
+            {
+              "date": "2022-11-10",
+              "multiplier": "0.857139021"
+            },
+            {
+              "date": "2022-11-11",
+              "multiplier": "0.830758173"
+            },
+            {
+              "date": "2022-11-12",
+              "multiplier": "0.819513341"
+            },
+            {
+              "date": "2022-11-13",
+              "multiplier": "0.795980689"
+            },
+            {
+              "date": "2022-11-14",
+              "multiplier": "0.810108874"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "July\u2013August 2024 window",
+      "start": "2024-07-29",
+      "excluded_end": "2024-08-12",
+      "markets": {
+        "WETH": {
+          "pair": "ETH-USD",
+          "source": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2024-07-29T00%3A00%3A00Z&end=2024-08-12T00%3A00%3A00Z&granularity=86400",
+          "selected_close_hash": "a8188de6b470ab7ea0f2ff4d98c8a6c43815dd243a1db4f61c5bcfac5073ff7d",
+          "normalised_closes": [
+            {
+              "date": "2024-07-29",
+              "multiplier": "1.000000000"
+            },
+            {
+              "date": "2024-07-30",
+              "multiplier": "0.988159937"
+            },
+            {
+              "date": "2024-07-31",
+              "multiplier": "0.974155627"
+            },
+            {
+              "date": "2024-08-01",
+              "multiplier": "0.964729997"
+            },
+            {
+              "date": "2024-08-02",
+              "multiplier": "0.900013564"
+            },
+            {
+              "date": "2024-08-03",
+              "multiplier": "0.874657503"
+            },
+            {
+              "date": "2024-08-04",
+              "multiplier": "0.810329912"
+            },
+            {
+              "date": "2024-08-05",
+              "multiplier": "0.729565493"
+            },
+            {
+              "date": "2024-08-06",
+              "multiplier": "0.742270652"
+            },
+            {
+              "date": "2024-08-07",
+              "multiplier": "0.706443008"
+            },
+            {
+              "date": "2024-08-08",
+              "multiplier": "0.808907175"
+            },
+            {
+              "date": "2024-08-09",
+              "multiplier": "0.783692785"
+            },
+            {
+              "date": "2024-08-10",
+              "multiplier": "0.786933128"
+            },
+            {
+              "date": "2024-08-11",
+              "multiplier": "0.770321472"
+            }
+          ]
+        },
+        "WBTC": {
+          "pair": "BTC-USD",
+          "source": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2024-07-29T00%3A00%3A00Z&end=2024-08-12T00%3A00%3A00Z&granularity=86400",
+          "selected_close_hash": "526a6691d91291c55e01e1ee41098207a7dcaaa3fd200005113a52ec8bad51f7",
+          "normalised_closes": [
+            {
+              "date": "2024-07-29",
+              "multiplier": "1.000000000"
+            },
+            {
+              "date": "2024-07-30",
+              "multiplier": "0.990987615"
+            },
+            {
+              "date": "2024-07-31",
+              "multiplier": "0.967623438"
+            },
+            {
+              "date": "2024-08-01",
+              "multiplier": "0.977785865"
+            },
+            {
+              "date": "2024-08-02",
+              "multiplier": "0.919825165"
+            },
+            {
+              "date": "2024-08-03",
+              "multiplier": "0.908695708"
+            },
+            {
+              "date": "2024-08-04",
+              "multiplier": "0.870595891"
+            },
+            {
+              "date": "2024-08-05",
+              "multiplier": "0.809164995"
+            },
+            {
+              "date": "2024-08-06",
+              "multiplier": "0.839401870"
+            },
+            {
+              "date": "2024-08-07",
+              "multiplier": "0.825923355"
+            },
+            {
+              "date": "2024-08-08",
+              "multiplier": "0.924131197"
+            },
+            {
+              "date": "2024-08-09",
+              "multiplier": "0.911499301"
+            },
+            {
+              "date": "2024-08-10",
+              "multiplier": "0.912590935"
+            },
+            {
+              "date": "2024-08-11",
+              "multiplier": "0.879455066"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

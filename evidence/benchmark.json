@@ -1,0 +1,10 @@
+{
+  "scope": "In-process Decimal valuation across six predefined scenarios per run",
+  "runtime": "Python 3.12.7 on arm64",
+  "portfolio_size": 240,
+  "scenarios_per_run": 6,
+  "runs": 20,
+  "evaluations": 28800,
+  "six_scenario_ms_p50": 4.513,
+  "six_scenario_ms_p95": 4.531
+}

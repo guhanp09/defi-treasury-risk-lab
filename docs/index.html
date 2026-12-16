@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore health factors, liquidity limits and historical price replays for a synthetic DeFi treasury.">
+  <title>DeFi Treasury Risk Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to risk workspace</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <div>
+        <span class="scope">DeFi portfolio stress testing</span>
+        <h1>DeFi Treasury Risk Lab</h1>
+        <p>Stress a synthetic lending portfolio. See when collateral stops covering debt, which marks you can trust, and how much eligible debt exceeds modelled exit capacity.</p>
+      </div>
+      <a href="https://github.com/guhanp09/defi-treasury-risk-lab#technical-evidence">Model and evidence →</a>
+    </div>
+  </header>
+  <main class="shell" id="workspace">
+    <nav class="tabs" aria-label="Analysis views">
+      <button data-view="scenarios" aria-pressed="true">Scenario board</button>
+      <button data-view="history" aria-pressed="false">Market replay</button>
+      <button data-view="frontier" aria-pressed="false">Stress frontier</button>
+    </nav>
+    <section id="scenarios" aria-label="Scenario analysis">
+      <div class="analysis">
+        <aside class="panel sidebar" aria-label="Scenario selector">
+          <h2>Scenarios</h2>
+          <div id="scenario-options"></div>
+          <p>All positions and collateral thresholds are model inputs. Historical price moves are available in Market replay.</p>
+        </aside>
+        <article class="results">
+          <div class="scenario-head">
+            <div><h2 id="scenario-name"></h2><p id="scenario-rationale"></p></div>
+            <span id="quality-label"></span>
+          </div>
+          <dl class="metrics" aria-label="Scenario totals">
+            <div><dt>Eligible positions</dt><dd id="m-eligible"></dd><small id="m-population"></small></div>
+            <div><dt>Eligible debt</dt><dd id="m-debt"></dd><small id="m-share"></small></div>
+            <div><dt>Beyond capacity</dt><dd id="m-capacity"></dd><small id="m-limit"></small></div>
+            <div><dt>Unpriced positions</dt><dd id="m-unpriced"></dd><small>Excluded from debt ratios</small></div>
+          </dl>
+          <div class="evidence">
+            <section class="panel" aria-label="Cohort risk">
+              <div class="panel-title"><h3>Where the exposure sits</h3><p>Eligible positions as a share of each cohort.</p></div>
+              <div id="cohort-bars" class="bars"></div>
+            </section>
+            <section class="panel" aria-label="Price feed checks">
+              <div class="panel-title"><h3>Mark quality</h3><p>Freshness and reference-price checks run first.</p></div>
+              <div id="quote-rows" class="quotes"></div>
+              <p id="decision" class="decision" role="status"></p>
+            </section>
+          </div>
+        </article>
+      </div>
+      <section class="panel positions" aria-label="Position inspector">
+        <div class="panel-title positioned">
+          <div><h3>Position inspector</h3><p>Select a row to see the health factor inputs.</p></div>
+          <label>Status<select id="position-filter"><option value="">All marked states</option></select></label>
+        </div>
+        <div id="position-detail" class="decision" role="status"></div>
+        <div class="table-wrap" tabindex="0" aria-label="Position table">
+          <table><thead><tr><th scope="col">Position</th><th scope="col">Cohort</th><th scope="col">Health factor</th><th scope="col">Debt</th><th scope="col">State</th></tr></thead><tbody id="position-rows"></tbody></table>
+        </div>
+        <p id="position-count" class="position-count"></p>
+      </section>
+    </section>
+    <section id="history" class="panel chart-panel" aria-label="Historical replay" hidden>
+      <div class="panel-title positioned">
+        <div><h2>Market replay</h2><p>Observed relative ETH and BTC closes repriced the same synthetic book.</p></div>
+        <label>Window<select id="window-picker"></select></label>
+      </div>
+      <strong class="chart-head" id="history-peak"></strong>
+      <canvas id="history-chart" role="img" aria-label="Historical graph of eligible debt share by UTC day"></canvas>
+      <div class="table-wrap" tabindex="0" aria-label="Daily replay evidence">
+        <table><thead><tr><th scope="col">UTC day</th><th scope="col">ETH index</th><th scope="col">BTC index</th><th scope="col">Eligible positions</th><th scope="col">Eligible debt share</th></tr></thead><tbody id="history-rows"></tbody></table>
+      </div>
+    </section>
+    <section id="frontier" class="panel chart-panel" aria-label="Stress frontier" hidden>
+      <div class="panel-title">
+        <div><h2>Stress frontier</h2><p>Reprice WETH and WBTC along a configured drawdown path and check the proposed portfolio watch limit.</p></div>
+      </div>
+      <strong class="chart-head" id="frontier-breach"></strong>
+      <canvas id="frontier-chart" role="img" aria-label="Eligible debt share across the drawdown grid, with limit marker"></canvas>
+      <div class="table-wrap" tabindex="0" aria-label="Selected grid results">
+        <table><thead><tr><th scope="col">WETH drawdown</th><th scope="col">Eligible positions</th><th scope="col">Eligible debt share</th><th scope="col">Limit state</th></tr></thead><tbody id="frontier-rows"></tbody></table>
+      </div>
+    </section>
+    <footer><span>Read-only synthetic portfolio · Decimal model · pinned public market data</span><a href="snapshot.json">Generated dataset →</a></footer>
+  </main>
+  <script src="snapshot.js"></script><script src="app.js"></script>
+</body>
+</html>

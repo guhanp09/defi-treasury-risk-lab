@@ -1,0 +1,6 @@
+{
+  "name": "Joint price and liquidity shock",
+  "change_pct": {"WETH": -28, "WBTC": -19, "USDC": -7},
+  "capacity_usd": 850000,
+  "liquidation_haircut_pct": 11
+}

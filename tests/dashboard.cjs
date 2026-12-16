@@ -1,0 +1,34 @@
+const assert = require("node:assert/strict");
+const { pathToFileURL } = require("node:url");
+const { resolve } = require("node:path");
+const { chromium } = require("playwright");
+
+async function check() {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1370, height: 960 } });
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(process.env.DEMO_URL || pathToFileURL(resolve("docs/index.html")).href);
+    assert.equal(await page.locator("#m-eligible").textContent(), "85");
+    assert.match(await page.locator("#quote-rows").innerText(), /USDC · \$0\.99/);
+    await page.locator("#position-rows button").first().click();
+    assert.match(await page.locator("#position-detail").textContent(), /Weighted collateral/);
+    await page.getByRole("button", { name: "Oracle quality incident", exact: true }).click();
+    assert.equal(await page.locator("#m-unpriced").textContent(), "237");
+    assert.equal(await page.locator("#m-eligible").textContent(), "Unknown");
+    await page.getByRole("button", { name: "Market replay", exact: true }).click();
+    await page.locator("#window-picker").selectOption("1");
+    assert.equal(await page.locator("#history-rows tr").count(), 14);
+    await page.getByRole("button", { name: "Stress frontier", exact: true }).click();
+    assert.match(await page.locator("#frontier-breach").textContent(), /18%/);
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+    assert.deepEqual(errors, []);
+    console.log("Treasury workspace interaction and phone-width checks passed.");
+  } finally {
+    await browser.close();
+  }
+}
+
+check().catch(error => { process.stderr.write(String(error) + "\n"); process.exitCode = 1; });
